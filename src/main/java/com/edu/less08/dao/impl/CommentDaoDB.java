@@ -35,6 +35,7 @@ public class CommentDaoDB implements CommentDao {
                     "WHERE cn.news_id = ? AND c.status_id = ? " +
                     "ORDER BY c.publish_date DESC";
     private static final String DELETE_COMMENT_BY_ID = "DELETE FROM comments WHERE id = ?";
+    private static final String UPDATE_COMMENT = "UPDATE comments SET text = ?, status_id = ? WHERE id = ?";
 
     @Override
     public Comment addNewsComment(Comment comment, int newsId) throws DaoException {
@@ -166,6 +167,19 @@ public class CommentDaoDB implements CommentDao {
         try (Connection connection = ConnectionPoolCustom.getInstance().getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(DELETE_COMMENT_BY_ID)) {
             preparedStatement.setInt(1, commentId);
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new DaoException(e);
+        }
+    }
+
+    @Override
+    public void updateComment(Comment comment) throws DaoException {
+        try (Connection connection = ConnectionPoolCustom.getInstance().getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_COMMENT)) {
+            preparedStatement.setString(1, comment.getText());
+            preparedStatement.setString(2, String.valueOf(StatusUtil.getStatusIdByName(comment.getStatus())));
+            preparedStatement.setInt(3, comment.getId());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new DaoException(e);

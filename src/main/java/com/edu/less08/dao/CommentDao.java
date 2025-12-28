@@ -12,4 +12,5 @@ public interface CommentDao {
     List<Comment> getAllCommentsByNews(int newsId) throws DaoException;
     List<Comment> getAllCommentsByUser(int userId) throws DaoException;
     void deleteComment(int commentId) throws DaoException;
+    void updateComment(Comment comment) throws DaoException;
 }

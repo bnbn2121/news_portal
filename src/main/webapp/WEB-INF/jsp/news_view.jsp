@@ -363,15 +363,13 @@
 
                                                     <!-- Режим просмотра комментария -->
                                                     <div class="comment-view-mode" id="comment-view-${comment.id}">
-                                                        <div class="comment-text">
-                                                            ${comment.text}
-                                                        </div>
+                                                        <div class="comment-text">${comment.text}</div>
                                                     </div>
 
                                                     <!-- Режим редактирования комментария -->
                                                     <div class="comment-edit-mode" id="comment-edit-${comment.id}">
                                                         <form action="Controller" method="post" class="comment-edit-form">
-                                                            <input type="hidden" name="command" value="update_comment">
+                                                            <input type="hidden" name="command" value="EDIT_COMMENT">
                                                             <input type="hidden" name="commentId" value="${comment.id}">
                                                             <input type="hidden" name="newsId" value="${news.id}">
                                                             <input type="hidden" name="currentPage" value="${requestScope.currentPage}">

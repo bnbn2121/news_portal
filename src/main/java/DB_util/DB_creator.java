@@ -6,7 +6,6 @@ public class DB_creator {
     String url = "jdbc:mysql://127.0.0.1:3306/?sslMode=DISABLED&allowPublicKeyRetrieval=true";
     String daoUser = "root";
     String daoPassword = "123";
-    String url2 = "jdbc:mysql://127.0.0.1:3306/news_app_database?sslMode=DISABLED&allowPublicKeyRetrieval=true";
 
     private Connection connection;
     private final String dbName = "news_app_database";
@@ -89,11 +88,11 @@ public class DB_creator {
                         "  PRIMARY KEY (`id`),\n" +
                         "  KEY `users_role_FK` (`role_id`),\n" +
                         "  KEY `users_status_FK` (`status_id`),\n" +
-                        "  UNIQUE KEY `login_unique` (`login`)\n" +
-                        "  UNIQUE KEY `email_unique` (`email`)\n" +
+                        "  UNIQUE KEY `login_unique` (`login`),\n" +
+                        "  UNIQUE KEY `email_unique` (`email`),\n" +
                         "  CONSTRAINT `users_role_FK` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`),\n" +
                         "  CONSTRAINT `users_status_FK` FOREIGN KEY (`status_id`) REFERENCES `status` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n"
+                        ");\n"
         );
         executeQuery(
                 "CREATE TABLE `comments` (\n" +
@@ -107,7 +106,7 @@ public class DB_creator {
                         "  KEY `comments_status_FK` (`status_id`),\n" +
                         "  CONSTRAINT `comments_status_FK` FOREIGN KEY (`status_id`) REFERENCES `status` (`id`),\n" +
                         "  CONSTRAINT `comments_users_FK` FOREIGN KEY (`author_id`) REFERENCES `users` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n"
+                        ");\n"
         );
 
 
@@ -119,7 +118,7 @@ public class DB_creator {
                         "  KEY `comments_users_users_FK` (`user_id`),\n" +
                         "  CONSTRAINT `comments_users_comments_FK` FOREIGN KEY (`id`) REFERENCES `comments` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT,\n" +
                         "  CONSTRAINT `comments_users_users_FK` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;"
+                        ");"
         );
         executeQuery(
                 "CREATE TABLE `news` (\n" +
@@ -136,7 +135,7 @@ public class DB_creator {
                         "  KEY `news_status_FK` (`status_id`),\n" +
                         "  CONSTRAINT `news_status_FK` FOREIGN KEY (`status_id`) REFERENCES `status` (`id`),\n" +
                         "  CONSTRAINT `news_users_FK` FOREIGN KEY (`publisher_id`) REFERENCES `users` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n"
+                        ");\n"
         );
         executeQuery(
                 "CREATE TABLE `reports` (\n" +
@@ -152,7 +151,7 @@ public class DB_creator {
                         "  KEY `complaints_status_FK` (`status_id`),\n" +
                         "  CONSTRAINT `complaints_status_FK` FOREIGN KEY (`status_id`) REFERENCES `status` (`id`),\n" +
                         "  CONSTRAINT `complaints_users_FK` FOREIGN KEY (`author_id`) REFERENCES `users` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n"
+                        ");\n"
         );
         executeQuery(
                 "CREATE TABLE `reports_comments` (\n" +
@@ -162,7 +161,7 @@ public class DB_creator {
                         "  KEY `reports_comments_comments_FK` (`comment_id`),\n" +
                         "  CONSTRAINT `reports_comments_comments_FK` FOREIGN KEY (`comment_id`) REFERENCES `comments` (`id`),\n" +
                         "  CONSTRAINT `reports_comments_reports_FK` FOREIGN KEY (`id`) REFERENCES `reports` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n"
+                        ");\n"
         );
         executeQuery(
                 "CREATE TABLE `reports_news` (\n" +
@@ -172,7 +171,7 @@ public class DB_creator {
                         "  KEY `reports_news_news_FK` (`news_id`),\n" +
                         "  CONSTRAINT `reports_news_news_FK` FOREIGN KEY (`news_id`) REFERENCES `news` (`id`),\n" +
                         "  CONSTRAINT `reports_news_reports_FK` FOREIGN KEY (`id`) REFERENCES `reports` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;"
+                        ");"
         );
         executeQuery(
                 "CREATE TABLE `reports_users` (\n" +
@@ -182,7 +181,7 @@ public class DB_creator {
                         "  KEY `reports_users_users_FK` (`user_id`),\n" +
                         "  CONSTRAINT `reports_users_reports_FK` FOREIGN KEY (`id`) REFERENCES `reports` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT,\n" +
                         "  CONSTRAINT `reports_users_users_FK` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;"
+                        ");"
         );
         executeQuery(
                 "CREATE TABLE `comments_news` (\n" +
@@ -192,7 +191,7 @@ public class DB_creator {
                         "  KEY `comments_news_news_FK` (`news_id`),\n" +
                         "  CONSTRAINT `comments_news_comments_FK` FOREIGN KEY (`id`) REFERENCES `comments` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT,\n" +
                         "  CONSTRAINT `comments_news_news_FK` FOREIGN KEY (`news_id`) REFERENCES `news` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT\n" +
-                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;"
+                        ");"
         );
     }
 
